@@ -1,0 +1,393 @@
+ScreenManager:
+    RegisterScreen:
+    LoginScreen:
+    TaskScreen:
+    TaskDetailsScreen:
+    ProjectDetailsScreen:
+    AccountIformation:
+<LoginScreen>:
+    name: 'login'
+    MDBoxLayout:
+        canvas.before:
+            Color:
+                rgba: 1, 1, 1, 1  # White background color (can be transparent)
+            Rectangle:
+                source: "img/background.jpg"  # Your background image
+                size: self.size
+                pos: self.pos
+
+        orientation: 'vertical'
+        padding: dp(20)
+        spacing: dp(20)
+        MDLabel:
+            text: '[b]Connexion[/b]'
+            font_style: 'H3'
+            markup:True
+            halign: 'center'
+            theme_text_color: 'Custom'
+            text_color: 'gray'
+            
+        MDTextField:
+            id: login_username
+            hint_text: "Nom d\'utilisateur"
+            icon_right: 'account'
+            mode: "round"
+
+        MDTextField:
+            id: login_password
+            hint_text: 'Mot de passe'
+            password: True
+            icon_right: 'eye-off'
+            icon_right_color: app.theme_cls.primary_color
+            on_icon_right: root.toggle_password()
+            mode: "round"
+
+
+        MDRaisedButton:
+            
+            text: 'Se connecter'
+            on_release: root.login()
+            
+        MDTextButton:
+            markup:True
+            custom_color: "white"
+            text: "[color=#f3f7f0][b]Pas de compte ? S'inscrire[/b][/color]"
+            on_release: root.manager.current = 'register'
+
+<RegisterScreen>:
+    name: 'register'
+
+    MDBoxLayout:
+        orientation: 'vertical'
+        padding: dp(20)
+        spacing: dp(20)
+        canvas.before:
+            Color:
+                rgba: 1, 1, 1, 1  # White background color (can be transparent)
+            Rectangle:
+                source: "img/background.jpg"  # Your background image
+                size: self.size
+                pos: self.pos
+        MDLabel:
+            size_hint_y: None
+            padding:[0,0,0,50]
+            text: '[b]Inscription[/b]'
+            font_style: 'H3'
+            halign: 'center'
+            markup:True
+            theme_text_color: 'Custom'
+            text_color: 'gray'
+            elevation:40
+        MDTextField:
+            id: nom
+            hint_text: "Nom Complet"
+            icon_right: 'account'
+            mode: "round"
+        MDTextField:
+            id: email
+            hint_text: "Email"
+            icon_right: 'email'
+            mode: "round"
+        MDTextField:
+            id: register_username
+            hint_text: "Nom d\'utilisateur"
+            icon_right: 'account'
+            mode: "round"
+        MDTextField:
+            id: register_password
+            hint_text: 'Mot de passe'
+            password: True
+            icon_right: 'eye-off'
+            mode: "round"
+        MDRaisedButton:
+            text: "S\'inscrire"
+            on_release: root.register()
+        
+        MDTextButton:
+            text: 'Déjà un compte ? Se connecter'
+            on_release: root.manager.current = 'login'
+            markup:True
+            custom_color: "white"
+            text: "[color=#f3f7f0][b]Déjà un compte ? Se connecter[/b][/color]"
+<TaskScreen>:
+    name: 'tasks'
+    BoxLayout:
+        orientation: "vertical"
+        MDNavigationLayout:
+            ScreenManager:
+                Screen:
+                    MDBottomNavigation:
+                        panel_color: "#eeeaea"
+                        selected_color_background: "lightblue"
+                        text_color_active: "black"
+                        MDBottomNavigationItem:
+                            id:task_navigation
+                            name: 'screen 1'
+                            text: 'Tasks'
+                            icon: 'format-list-checks'
+                            badge_icon: "numeric-10"
+                            MDIconButton:
+                                icon: 'menu'
+                                on_release: nav_drawer.set_state("open")
+                                pos_hint: {'y': .9 , 'x':.8}
+                                icon_color: 1, 0, 0, 1
+                                icon_size: "30sp"
+                            MDLabel:
+                                id: task_label
+                                markup: True
+                                text: "[i][size=20][b]Mes Tâches[/b][/size][/i]"
+                                pos_hint: {'y': .45, 'x':.1}
+                            MDLabel:
+                                id: date_label
+                                text: "date"
+                                pos_hint: {'y': .4, 'x':.1}
+
+                            ScrollView:
+                                pos_hint: {'center_y': .5, 'center_x': .5}
+                                size_hint: 1, .8
+                                MDList:
+                                    spacing:2
+                                    padding:[2,40,2,10]
+                                    id: task_container
+                            MDFloatingActionButton:
+                                icon: 'plus-thick'
+                                on_release: app.show_task_dialog()
+                                elevation_normal: 12
+                                pos_hint: {'x': .8, 'y':.05}
+                            MDFloatingActionButton:
+                                icon: 'calendar'
+                                on_release: root.show_calendar()
+                                elevation_normal: 12
+                                pos_hint: {'x': .1, 'y':.05}
+                                md_bg_color: .2, 0.8, 0.2, .4
+
+                        MDBottomNavigationItem:
+                            id:project_navigation
+                            name: 'screen 2'
+                            text: 'Projects'
+                            icon: 'clipboard-list'
+                            badge_icon: "numeric-0"
+                            MDIconButton:
+                                icon: 'menu'
+                                on_release: nav_drawer.set_state("open")
+                                elevation: 12
+                                pos_hint: {'y': .9 , 'x':.8}
+                                icon_color: 1, 0, 0, 1
+                                icon_size: "30sp"
+                            MDLabel:
+                                id: project_label
+                                markup: True
+                                text: "[i][size=20][b]Mes Projects[/b][/size][/i]"
+                                pos_hint: {'y': .45, 'x':.1}
+
+                            ScrollView:
+                                pos_hint: {'center_y': .5, 'center_x': .5}
+                                size_hint: 1, .8
+
+                                MDList:
+                                    id: project_container
+                            MDFloatingActionButton:
+                                icon: 'plus-thick'
+                                on_release: app.show_project_dialog()
+                                elevation_normal: 12
+                                md_bg_color: 1, 0, 0.2, 1 
+                                pos_hint: {'x': .8, 'y':.05}
+
+            MDNavigationDrawer:
+                id: nav_drawer
+                width: "250dp"
+                md_bg_color: 0.8, 0.8, 0.8, 1
+                BoxLayout:
+                    orientation: "vertical"
+                    ScrollView:
+                        size_hint: 1, .5
+                        MDList:
+                            padding: "0pd"
+                            spacing :"0pd"
+                            OneLineAvatarListItem:
+                                padding: "0pd"
+                                spacing :"0pd"
+                                text: "Se Déconnecter"
+                                on_release: (root.deconnecter(),nav_drawer.set_state("closed"))
+                                IconLeftWidget:
+                                    icon: "logout"  # Icon from 
+                                    on_release: (root.deconnecter(),nav_drawer.set_state("closed"))
+                                    pos_hint: {'x': 0.0,'y': 0.0}
+                            OneLineAvatarListItem:
+                                padding: "0pd"
+                                spacing :"0pd"
+                                text: "Le compte"
+                                on_release: (app.show_account(),nav_drawer.set_state("closed"))
+                                IconLeftWidget:
+                                    icon: "account"  # Icon from 
+                                    on_release: (app.show_account(),nav_drawer.set_state("closed"))
+                                    pos_hint: {'x': 0.0,'y': 0.0}
+                                    
+
+                                                
+
+<TaskDetailsScreen>:
+    name: 'task_details'
+    BoxLayout:
+        orientation: "vertical"
+
+        MDLabel:
+            markup:True
+            id: task_title
+            text: "Task Title"
+            font_style: "H4"
+            halign: "center"
+            
+        MDLabel:
+            markup:True
+            id: task_details
+            text: "Details..."
+            halign: "center"
+
+        MDRaisedButton:
+            text: "retour"
+            pos_hint: {"center_x": 0.5}
+            on_release: app.root.current = "tasks"
+<ProjectDetailsScreen>:
+    name: 'project_details'
+    BoxLayout:
+        padding: [5,100,5,100]
+        orientation:"vertical"
+        GridLayout:
+            cols: 2
+            MDLabel:
+                text: "Le titre de project"
+                font_style: "H6"
+                halign: "center"
+            MDLabel:
+                id: project_title
+                text: "Project title"
+                font_style: "H6"
+                halign: "center"
+            MDLabel:
+                text: "la date du début."
+                halign: "center"
+            MDLabel:
+                id: project_start
+                text: "la date du début."
+                halign: "center"
+            MDLabel:
+                text: "le deadline."
+                halign: "center"
+            MDLabel:
+                id: project_due
+                text: "le deadline"
+                halign: "center"
+            MDLabel:
+                text: "la priorité"
+                halign: "center"
+            MDLabel:
+                id: priority
+                text: "la priorité"
+                halign: "center"
+            MDLabel:
+                text: "status"
+                halign: "center"
+            MDLabel:
+                id: completed
+                text: "status"
+                halign: "center"
+        MDRaisedButton:
+            text: "retour"
+            pos_hint: {"center_x": 0.5}
+            on_release: app.root.current = "tasks"
+
+<ListItemWithCheckboxTask>:
+    id: the_list_item
+    markup: True
+    padding: "10dp"
+    text_color: 0.2, 0.6, 0.2, 1 
+    on_release: app.show_details_tasks(root.text,root.secondary_text)
+    on_size:
+        self.ids._right_container.width = container.width
+        self.ids._right_container.x = container.width
+    LeftCheckbox:
+        id: check
+        on_release: root.mark(check, the_list_item)
+
+
+    RightContainer:
+        id: container
+        MDIconButton:
+            icon: 'pencil'
+            theme_text_color: "Custom"
+            text_color: 0, 0, 1, 1
+            on_release:root.edit_item(the_list_item)
+
+        MDIconButton:
+            icon: 'trash-can-outline'
+            theme_text_color: "Custom"
+            text_color: 1, 0, 0, 1
+            on_release:root.delete_item(the_list_item)
+
+
+<ListItemWithCheckboxProject>:
+    id: the_list_item
+    markup: True
+    on_release: app.show_details_projetcs(root.pk)
+    on_size:
+        self.ids._right_container.width = container.width
+        self.ids._right_container.x = container.width
+    LeftCheckbox:
+        id: check
+        on_release: 
+            root.mark(check, the_list_item)
+
+
+    
+    RightContainer:
+        id: container
+        MDIconButton:
+            icon: 'pencil'
+            theme_text_color: "Custom"
+            text_color: 0, 0, 1, 1
+            on_release:root.edit_item(the_list_item)
+
+        MDIconButton:
+            icon: 'trash-can-outline'
+            theme_text_color: "Custom"
+            text_color: 1, 0, 0, 1
+            on_release:root.delete_item(the_list_item)
+<AccountIformation>
+    name: 'account'
+    MDBoxLayout:
+        orientation: 'vertical'
+        padding: [5,50,5,50]
+        spacing: dp(10)
+            # User Information Card
+        MDCard:
+            size_hint_y: None
+            height: dp(150)
+            padding: dp(15)
+            radius: [20, 20, 20, 20]
+            elevation: 5
+            MDBoxLayout:
+                orientation: 'vertical'
+                spacing: dp(5)
+
+                MDLabel:
+                    id:fullname
+                    text: "Full Name:"
+                    theme_text_color: "Primary"
+
+                MDLabel:
+                    id:email
+                    text: "Email:"
+                    theme_text_color: "Primary"
+
+                MDLabel:
+                    id:username
+                    text: "Username:"
+                    theme_text_color: "Primary"
+        ScrollView:
+            MDList:
+                id: task_list
+        MDRaisedButton:
+            text: "retour"
+            pos_hint: {"center_x": 0.5}
+            on_release: app.root.current = "tasks"

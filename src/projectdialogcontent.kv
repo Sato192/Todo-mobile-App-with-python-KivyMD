@@ -1,0 +1,84 @@
+<ProjectDialogContent>:
+
+    orientation: "vertical"
+    size_hint: 1, None
+    height: "400dp"
+    padding: 10
+    spacing:"5dp"
+    BoxLayout:
+        orientation: 'vertical'
+        MDTextField:
+            id: task_text
+            hint_text: "Ajouter un project..."
+            pos_hint: {"center_y": .4}
+            max_text_length: 50
+            on_text_validate: (app.add_project(task_text, date_text.text), app.close_dialog())
+    
+    GridLayout:
+        cols:3
+        spacing: "5dp"
+        MDLabel:
+            spacing: '5dp'
+            text: 'start date :'
+        MDLabel:
+            spacing: '5dp'
+            id : date_text
+        MDIconButton:
+            icon: 'calendar'
+            on_release: root.show_date_picker()
+            padding: '5dp'
+        MDLabel:
+            spacing: '5dp'
+            text: 'deadline :'
+        MDLabel:
+            spacing: '5dp'
+            id : due_text
+            text: 'today 1 month 0000'
+        MDIconButton:
+            icon: 'calendar'
+            on_release: root.show_due_date_picker()
+            padding: '5dp'
+    
+    GridLayout:
+        cols:3
+       
+        MDLabel:
+            spacing: '5dp'
+            text: 'Priority:'
+        MDLabel:
+            id:priority
+            spacing: '5dp'
+            text: root.priority
+        ScrollView:
+            MDBoxLayout:
+                id: box
+                orientation: 'vertical'
+                size_hint_y: None
+                height: self.minimum_height
+            
+
+
+    BoxLayout:
+        orientation: 'horizontal'
+
+        MDRaisedButton:
+            id:save_button
+            text: "SAVE"
+            on_release: (app.add_project(task_text, date_text.text,due_text.text,root.priority), app.close_dialog())
+        MDFlatButton:
+            text: 'CANCEL'
+            on_release: app.close_dialog()
+<Content>
+    size_hint_y: None
+    height: self.minimum_height
+    orientation: 'vertical'
+    state:'down'
+    OneLineListItem:
+        text: "Haut"
+        on_release: root.parent.parent.parent.parent.parent.set_priority("Haut")
+    OneLineListItem:
+        text: "Moyenne"
+        on_release: root.parent.parent.parent.parent.parent.set_priority("Moyenne")
+    OneLineListItem:
+        text: "Faible"
+        on_release: root.parent.parent.parent.parent.parent.set_priority("Faible")
